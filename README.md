@@ -315,6 +315,11 @@ For running it locally on a default Debian/Ubuntu install, this will work (trans
 
     sudo -u postgres DATA_SOURCE_NAME="user=postgres host=/var/run/postgresql/ sslmode=disable" postgres_exporter
 
+To identify exporter connections in `pg_stat_activity`, set
+`PGAPPNAME=postgres_exporter` in the exporter's environment. The name appears
+in the `application_name` column. An explicit `application_name` in a data
+source name overrides `PGAPPNAME` for that connection.
+
 Also, you can set a list of sources to scrape different instances from the one exporter setup. Just define a comma separated string.
 
     sudo -u postgres DATA_SOURCE_NAME="port=5432,port=6432" postgres_exporter
